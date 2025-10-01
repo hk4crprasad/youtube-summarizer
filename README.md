@@ -51,12 +51,12 @@ This application allows you to summarize YouTube videos using Azure OpenAI for s
 
 1. Start the application:
    ```
-   python app.py
+   python main.py
    ```
 
 2. Open your browser and navigate to:
    ```
-   http://localhost:5000
+   http://localhost:8080
    ```
 
 3. Enter a YouTube URL and click "Summarize"
@@ -97,30 +97,30 @@ You can call the API directly using cURL:
 ```bash
 # Basic usage
 curl -X POST \
-  http://localhost:5000/api/summarize \
+  http://localhost:8080/api/summarize \
   -H "Content-Type: application/json" \
   -d '{"youtube_url": "https://www.youtube.com/watch?v=EXAMPLE_VIDEO_ID"}'
 
 # With custom chunk duration (5 minutes chunks)
 curl -X POST \
-  http://localhost:5000/api/summarize \
+  http://localhost:8080/api/summarize \
   -H "Content-Type: application/json" \
   -d '{"youtube_url": "https://www.youtube.com/watch?v=EXAMPLE_VIDEO_ID", "chunk_duration": 300}'
 
 # Translate a transcript to another language
 curl -X POST \
-  http://localhost:5000/api/translate \
+  http://localhost:8080/api/translate \
   -H "Content-Type: application/json" \
   -d '{"transcript": "Your transcript text here", "target_language": "Spanish"}'
 
 # Translate using a transcript file
 curl -X POST \
-  http://localhost:5000/api/translate \
+  http://localhost:8080/api/translate \
   -H "Content-Type: application/json" \
   -d '{"transcript_path": "temp/abc123_transcript.txt", "target_language": "French", "video_id": "abc123"}'
 
 # Clean up temporary files
-curl -X POST http://localhost:5000/api/cleanup
+curl -X POST http://localhost:8080/api/cleanup
 ```
 
 ## Language Translation
